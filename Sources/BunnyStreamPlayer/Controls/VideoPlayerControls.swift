@@ -72,38 +72,43 @@ extension VideoPlayerControls {
   func centerControlsView() -> some View {
     HStack {
       Spacer()
-      
+
       Button(action: viewModel.skipBackward) {
         theme.images.seekBackward
           .resizable()
           .aspectRatio(contentMode: .fit)
-          .frame(width: 30, height: 30)
+          .frame(width: 24, height: 24)
           .foregroundColor(.white)
       }
       .shouldAddView(controlsToCheck: .rewind, in: videoPlayerConfig.controls)
-      
+
       Spacer()
-      
+
       Button(action: viewModel.togglePlayPause) {
-        (viewModel.isPlaying ? theme.images.pause : theme.images.play)
-          .resizable()
-          .aspectRatio(contentMode: .fit)
-          .frame(width: 40, height: 40)
-          .foregroundColor(.white)
+        ZStack {
+          Circle()
+            .fill(theme.tintColor)
+            .frame(width: 36, height: 36)
+          (viewModel.isPlaying ? theme.images.pause : theme.images.play)
+            .resizable()
+            .aspectRatio(contentMode: .fit)
+            .frame(width: 14, height: 14)
+            .foregroundColor(.white)
+        }
       }
       .shouldAddView(controlsToCheck: .play, in: videoPlayerConfig.controls)
-      
+
       Spacer()
-      
+
       Button(action: viewModel.skipForward) {
         theme.images.seekForward
           .resizable()
           .aspectRatio(contentMode: .fit)
-          .frame(width: 30, height: 30)
+          .frame(width: 24, height: 24)
           .foregroundColor(.white)
       }
       .shouldAddView(controlsToCheck: .fastForward, in: videoPlayerConfig.controls)
-      
+
       Spacer()
     }
   }
